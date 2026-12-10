@@ -1,0 +1,11 @@
+/.git/
+/node_modules/
+/derived/
+/package/
+/*.ipa
+**/xcuserdata/
+**/.DS_Store
+**/*.p12
+**/*.p8
+**/*.mobileprovision
+**/credentials.json

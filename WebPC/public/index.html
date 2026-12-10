@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>ARPets · Caméra</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><span class="brand-dot" aria-hidden="true"></span> ARPets</div>
+    <div id="link-status" class="connection">Connexion au PC</div>
+  </header>
+
+  <div class="stage">
+    <section class="view" aria-label="Rendu envoyé par le PC">
+      <img id="rendered" alt="Rendu Unity d’ARPets" hidden>
+      <div class="view-empty" id="empty"><strong>Place ton chien<br>dans la pièce.</strong><span>La caméra s’affichera ici.</span></div>
+      <div class="reticle" id="reticle" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="mode" id="mode" hidden></div>
+    </section>
+
+    <section class="panel">
+      <form id="pair-form" hidden>
+        <h1>Connecte ton téléphone</h1>
+        <p>Entre le code à huit chiffres affiché sur le PC.</p>
+        <label for="pin">Code de connexion</label>
+        <div class="pair-row">
+          <input id="pin" name="pin" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required autocomplete="off" placeholder="00000000">
+          <button type="submit" class="primary">Connecter</button>
+        </div>
+        <p id="pair-message" class="error" role="alert"></p>
+      </form>
+
+      <div id="controls" hidden>
+        <div class="sources">
+          <button id="camera" class="primary">Ouvrir la caméra</button>
+          <button id="simulate">Pièce virtuelle</button>
+          <button id="stop" hidden>Arrêter</button>
+        </div>
+        <p id="status" role="status" class="status">Connexion au rendu Unity…</p>
+
+        <div class="appearance">
+          <label>Race<select id="breed" disabled></select></label>
+          <label id="coat-label" hidden>Robe<select id="coat"></select></label>
+        </div>
+        <div class="actions">
+          <button id="place" class="primary" disabled>Placer le chien</button>
+          <button id="fetch" disabled>Lancer la balle</button>
+          <button id="speak" hidden disabled>Parler</button>
+        </div>
+        <details id="extras">
+          <summary>Commandes de la démo</summary>
+          <div class="extras">
+            <button data-action="rest" disabled>Dormir</button>
+            <button data-action="approach" disabled>Approcher</button>
+            <button data-action="back" disabled>Reculer</button>
+            <button data-action="reset" disabled>Replacer</button>
+            <button id="motion" hidden>Activer les mouvements</button>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+<video id="input" muted playsinline aria-hidden="true"></video>
+<canvas id="encoder" width="480" height="640" hidden></canvas>
+</body>
+</html>

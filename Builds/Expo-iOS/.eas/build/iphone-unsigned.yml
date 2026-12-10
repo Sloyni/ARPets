@@ -1,0 +1,34 @@
+build:
+  name: ARPets iPhone sans signature
+  steps:
+    - eas/checkout
+    - run:
+        name: Compiler ARPets pour un iPhone physique
+        command: |
+          set -euo pipefail
+          xcodebuild \
+            -project ios/Unity-iPhone.xcodeproj \
+            -scheme Unity-iPhone \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -sdk iphoneos \
+            -derivedDataPath "$PWD/derived" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            COMPILER_INDEX_STORE_ENABLE=NO \
+            build
+
+          products="$PWD/derived/Build/Products/Release-iphoneos"
+          app="$(find "$products" -maxdepth 1 -type d -name '*.app' -print -quit)"
+          test -n "$app"
+          test -d "$app/Frameworks/UnityFramework.framework"
+          platform="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms:0' "$app/Info.plist")"
+          test "$platform" = "iPhoneOS"
+          mkdir -p package/Payload
+          ditto "$app" "package/Payload/$(basename "$app")"
+          (cd package && zip -qry -1 ../ARPets-unsigned.ipa Payload)
+          unzip -tq ARPets-unsigned.ipa
+    - eas/upload_artifact:
+        name: Mettre à disposition le fichier IPA
+        inputs:
+          path: ARPets-unsigned.ipa

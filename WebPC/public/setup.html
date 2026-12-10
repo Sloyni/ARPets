@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ARPets · Connexion iPhone</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main class="shell setup">
+  <header class="top"><div class="brand"><span class="brand-dot" aria-hidden="true"></span> ARPets</div><div class="connection">Wi-Fi local</div></header>
+  <section class="panel instructions">
+  <h1>Prépare Safari</h1>
+  <p>Le certificat de ce PC permet d’ouvrir la caméra via HTTPS. Cette configuration se fait une fois sur l’iPhone.</p>
+  <ol>
+    <li><a class="button" href="/ARPets-LAN.mobileconfig">Télécharger le profil ARPets</a></li>
+    <li>Dans <b>Réglages → Général → VPN et gestion de l’appareil</b>, installe le profil téléchargé.</li>
+    <li>Dans <b>Réglages → Général → Informations → Réglages des certificats</b>, active la confiance pour <b>ARPets - certificat local</b>.</li>
+    <li><a class="button primary" href="{{APP_URL}}">Ouvrir la caméra ARPets</a></li>
+  </ol>
+  </section>
+</main>
+</body>
+</html>

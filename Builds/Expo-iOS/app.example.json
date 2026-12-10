@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "ARPets",
+    "slug": "arpets-ios",
+    "version": "0.1.0",
+    "ios": {
+      "bundleIdentifier": "com.arpets.demo"
+    }
+  }
+}

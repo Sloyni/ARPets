@@ -1,0 +1,51 @@
+# Unity import caches, logs and editor preferences
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+/MemoryCaptures/
+/Recordings/
+
+# Build outputs and local captures
+/build/
+/Builds/*
+/Captures/
+/unity-mcp-preview-1.png
+/Notes/Validation-*.txt
+
+# Keep only the reusable Expo build configuration
+!/Builds/Expo-iOS/
+/Builds/Expo-iOS/*
+!/Builds/Expo-iOS/.eas/
+!/Builds/Expo-iOS/.easignore
+!/Builds/Expo-iOS/app.example.json
+!/Builds/Expo-iOS/eas.json
+!/Builds/Expo-iOS/package.json
+!/Builds/Expo-iOS/package-lock.json
+
+# Generated IDE files
+/.idea/
+/.vs/
+/.vscode/
+/*.csproj
+/*.sln
+/*.slnx
+/*.unityproj
+*.user
+*.userprefs
+
+# Local dependencies, credentials and platform signing files
+node_modules/
+.env
+.env.*
+!.env.example
+credentials.json
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.p8
+*.mobileprovision
+.DS_Store
+Thumbs.db
